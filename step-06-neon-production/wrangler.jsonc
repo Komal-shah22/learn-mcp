@@ -1,0 +1,26 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-06",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-09",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			// Created with: npx wrangler d1 create learn-mcp-step-06-auth
+			"database_name": "learn-mcp-step-06-auth",
+			"database_id": "e094e5c0-b64c-4da8-bc11-540fe5647b87",
+			"migrations_dir": "migrations"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			// Created with: npm run hyperdrive:create
+			// (query caching MUST stay disabled: the cache does not know app.tenant_id)
+			"id": "074abdc4b0fe41a58df9cf7e7c0467b7"
+		}
+	]
+}

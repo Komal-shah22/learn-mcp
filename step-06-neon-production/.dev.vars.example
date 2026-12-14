@@ -1,0 +1,15 @@
+# Better Auth
+BETTER_AUTH_SECRET=replace-with-32-plus-char-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+
+# Owner role: only for db:migrate and db:seed. Never give this to the Worker.
+# Use the DEVELOPMENT branch's owner connection string. This is the DIRECT
+# (non-pooled) Neon host: it must not contain "-pooler" in the host name,
+# because Hyperdrive does its own pooling.
+DATABASE_URL=postgresql://neondb_owner:password@ep-your-dev-branch.us-east-2.aws.neon.tech/neondb?sslmode=require
+
+# Connector role: the Worker reaches Neon through Hyperdrive, and local
+# `wrangler dev` uses this local connection string. Keep the password here,
+# never in wrangler.jsonc or hyperdrive.json.
+# Also use the DEVELOPMENT branch's DIRECT (non-pooler) host.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_connector:password@ep-your-dev-branch.us-east-2.aws.neon.tech/neondb?sslmode=require
