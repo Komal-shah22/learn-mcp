@@ -1,0 +1,42 @@
+{
+  "name": "learn-mcp-step-07",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "test": "vitest run",
+    "db:migrate": "tsx db/migrate.ts",
+    "db:migrate:tenants": "tsx db/migrate-tenants.ts",
+    "db:seed": "tsx db/seed-org.ts",
+    "db:seed:enterprise": "tsx db/seed-org.ts --enterprise",
+    "db:check-queries": "tsx db/check-queries.ts",
+    "db:verify": "tsx db/verify-rls.ts",
+    "db:verify:self-test": "tsx db/verify-rls.ts --self-test",
+    "db:verify:enterprise": "tsx db/verify-rls.ts --enterprise",
+    "db:verify:enterprise:self-test": "tsx db/verify-rls.ts --enterprise --self-test",
+    "hyperdrive:create": "powershell -NoProfile -ExecutionPolicy Bypass -File db/create-hyperdrive.ps1",
+    "hyperdrive:create:enterprise": "powershell -NoProfile -ExecutionPolicy Bypass -File db/create-hyperdrive.ps1 -Config hyperdrive-enterprise.json"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.1",
+    "better-auth": "1.7.30",
+    "kysely-d1": "0.4.0",
+    "pg": "8.16.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.11.1",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.15.6",
+    "tsx": "4.20.3",
+    "typescript": "7.0.2",
+    "vitest": "^4.1.0",
+    "wrangler": "4.172.1"
+  }
+}

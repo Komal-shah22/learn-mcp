@@ -1,0 +1,41 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-07",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-09",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			// Created with: npx wrangler d1 create learn-mcp-step-07-auth
+			"database_name": "learn-mcp-step-07-auth",
+			"database_id": "1c66cdc5-dbf3-4147-87f2-9113876a320b",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_KV",
+			// Created with: npx wrangler kv namespace create TENANT_KV
+			// Cache keys always start with org:<orgId>:, so one namespace is safe.
+			"id": "5fa2835e00224d3f9e58770bb0e0c7ae"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			// Shared-tier Neon database. Created with: npm run hyperdrive:create
+			// (query caching MUST stay disabled: the cache does not know app.tenant_id)
+			"id": "f52163e8f50c4632a39acdfea69c8f40"
+		},
+		{
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			// Dedicated enterprise Neon database. Created with:
+			//   npm run hyperdrive:create:enterprise
+			// The tenant router chooses this binding only for enterprise tenants.
+			"id": "f7b2cd97c5784cc19071beef87d6c35e"
+		}
+	]
+}
