@@ -1,0 +1,38 @@
+# Better Auth
+BETTER_AUTH_SECRET=replace-with-32-plus-char-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+
+# Owner role: only for migrations and seeding. Never give this to the Worker.
+# Use the DEVELOPMENT shared branch's owner connection string. This is the DIRECT
+# (non-pooled) Neon host: it must not contain "-pooler" in the host name,
+# because Hyperdrive does its own pooling.
+DATABASE_URL=postgresql://neondb_owner:password@ep-your-shared-dev-branch.us-east-2.aws.neon.tech/neondb?sslmode=require
+
+# Enterprise owner role: only for migrations and seeding the dedicated tenant
+# database. Replace it when you create the enterprise tier; the matching
+# connector URL belongs in CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE.
+DATABASE_URL_ENTERPRISE=postgresql://neondb_owner:password@ep-your-enterprise-dev-branch.us-east-2.aws.neon.tech/neondb?sslmode=require
+
+# Connector role for the shared database: the Worker reaches Neon through
+# Hyperdrive, and local `wrangler dev` uses this local connection string. Keep
+# the password here, never in wrangler.jsonc or hyperdrive.json.
+# Also use the DEVELOPMENT branch's DIRECT (non-pooler) host.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_connector:password@ep-your-shared-dev-branch.us-east-2.aws.neon.tech/neondb?sslmode=require
+
+# Connector role for the dedicated enterprise database.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=postgresql://stockroom_connector:password@ep-your-enterprise-dev-branch.us-east-2.aws.neon.tech/neondb?sslmode=require
+
+# Workers AI for `npm run embed` and `npm run eval:retrieval:real`.
+# Create the token in the Cloudflare dashboard with the "Workers AI: Read" scope.
+# Never commit it, and do not reuse CLOUDFLARE_API_TOKEN here.
+WORKERS_AI_API_TOKEN=replace-with-a-workers-ai-token
+CLOUDFLARE_ACCOUNT_ID=replace-with-your-account-id
+
+# Optional local switch: "test" makes the Worker and the embed/eval scripts use
+# the deterministic test embedder. Leave it out in production.
+# EMBEDDER=test
+
+# Optional: org ids for the database-mode eval. The embed command takes them as
+# arguments instead, so these are only a convenience.
+# SHARED_ORG_ID=...
+# ENTERPRISE_ORG_ID=...
