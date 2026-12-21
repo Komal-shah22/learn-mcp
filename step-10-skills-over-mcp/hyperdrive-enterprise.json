@@ -1,0 +1,14 @@
+{
+    "name":  "learn-mcp-step-10-enterprise-db",
+    "origin":  {
+                   "scheme":  "postgresql",
+                   "host":  "ep-nameless-paper-bih8utsg.c-5.ap-southeast-1.aws.neon.tech",
+                   "port":  5432,
+                   "database":  "neondb",
+                   "user":  "stockroom_connector",
+                   "sslmode":  "require"
+               },
+    "caching":  {
+                    "disabled":  true
+                }
+}
