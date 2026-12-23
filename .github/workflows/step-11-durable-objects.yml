@@ -1,0 +1,47 @@
+name: Step 11 Durable Objects
+
+on:
+  push:
+    paths:
+      - "step-11-durable-objects/**"
+      - ".github/workflows/step-11-durable-objects.yml"
+  pull_request:
+    paths:
+      - "step-11-durable-objects/**"
+      - ".github/workflows/step-11-durable-objects.yml"
+
+jobs:
+  durable-objects:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-11-durable-objects
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: step-11-durable-objects/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # `npm test` runs `build:widgets` and `check:skills` first (pretest), so
+      # the generated src/widgets.generated.ts exists and the shared skill file
+      # matches what the server serves before Vitest imports either.
+      - name: Build the React widget bundles
+        run: npm run build:widgets
+
+      - name: Shared skill on disk matches the served constant
+        run: npm run check:skills
+
+      - name: Every business query must scope by org_id
+        run: npm run db:check-queries
+
+      - name: Tenant, Durable Object, widget and skills test suite
+        run: npm test
+
+      - name: Retrieval question set (test embedder, no secrets)
+        run: npm run eval:retrieval
