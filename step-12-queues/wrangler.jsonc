@@ -1,0 +1,106 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-12",
+	"main": "src/index.ts",
+	// Step created 2026-12-22; 2026-12-21 is the newest date this workerd
+	// binary supports. Node.js compatibility is on by default from
+	// 2026-08-04, but we still list nodejs_compat explicitly so node:crypto's
+	// native scrypt is used for Better Auth password checks (the JS fallback
+	// exceeds the free-plan CPU limit and returns 503).
+	"compatibility_date": "2026-12-21",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			// Created with: npx wrangler d1 create learn-mcp-step-12-auth
+			"database_name": "learn-mcp-step-12-auth",
+			"database_id": "514ed2fd-9064-42d7-99df-10ed3570c906",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_KV",
+			// Created with: npx wrangler kv namespace create learn-mcp-step-12-tenant-kv
+			// Cache keys always start with org:<orgId>:, so one namespace is safe.
+			"id": "a9808e3ffb2a4be59dfca63e3542af51"
+		}
+	],
+	"ai": {
+		// Embeddings for search by meaning. @cf/baai/bge-m3, 1,024 dimensions.
+		"binding": "AI"
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				// One UserState object per signed-in user, named
+				// org:<orgId>:user:<userId> by src/user-state.ts.
+				"class_name": "UserState"
+			}
+		]
+	},
+	"migrations": [
+		{
+			// SQLite-backed Durable Object classes (new_sqlite_classes). The tag
+			// is permanent: add a new migration entry for later class changes.
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"UserState"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				// bulk_import_orders sends batches here and answers immediately.
+				"binding": "ORDER_IMPORTS",
+				"queue": "learn-mcp-step-12-order-imports"
+			}
+		],
+		"consumers": [
+			{
+				// The same Worker consumes its own imports. At most 5 messages
+				// (each carries up to 50 CSV rows) per invocation; one consumer
+				// at a time so a later batch sees an authority refusal recorded
+				// by an earlier batch. Five retries, then the dead-letter queue.
+				"queue": "learn-mcp-step-12-order-imports",
+				"max_batch_size": 5,
+				"max_batch_timeout": 10,
+				"max_retries": 5,
+				"retry_delay": 20,
+				"dead_letter_queue": "learn-mcp-step-12-order-imports-dlq",
+				"max_concurrency": 1
+			},
+			{
+				// Consumes messages that kept failing. It never writes orders: it
+				// marks their pending rows failed so the import can finish.
+				"queue": "learn-mcp-step-12-order-imports-dlq",
+				"max_batch_size": 5,
+				"max_batch_timeout": 10,
+				"max_retries": 5,
+				"retry_delay": 20,
+				"max_concurrency": 1
+			}
+		]
+	},
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			// Shared-tier Neon database. Created with: npm run hyperdrive:create
+			// (query caching MUST stay disabled: the cache does not know app.tenant_id)
+			// Points at the shared `step-12` Neon branch.
+			"id": "464a1bbc6b0046f6ad4619984d2f9742"
+		},
+		{
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			// Dedicated enterprise Neon database. Created with:
+			//   npm run hyperdrive:create:enterprise
+			// The tenant router chooses this binding only for enterprise tenants.
+			// Points at the enterprise `step-12-enterprise` Neon branch.
+			"id": "10edfc4c93ea4f2c9f01a7fb80c421c9"
+		}
+	]
+}

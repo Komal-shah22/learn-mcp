@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "model": "@cf/baai/bge-m3",
+  "minSimilarity": {
+    "real": 0.5,
+    "test": 0.2
+  },
+  "thresholds": {
+    "real": {
+      "foundInTop3": 10,
+      "correctAbstentions": 2
+    },
+    "test": {
+      "foundInTop3": 9,
+      "correctAbstentions": 2
+    }
+  },
+  "questions": [
+    {
+      "company": "shared",
+      "question": "Can I give a new customer 15% off their first order?",
+      "expect": { "documentId": "discounts", "line": 3 }
+    },
+    {
+      "company": "shared",
+      "question": "How long does a customer have to return goods they have not opened?",
+      "expect": { "documentId": "returns", "line": 3 }
+    },
+    {
+      "company": "shared",
+      "question": "What should we do if a delivery arrives damaged?",
+      "expect": { "documentId": "returns", "line": 5 }
+    },
+    {
+      "company": "shared",
+      "question": "When can a customer switch to paying on credit?",
+      "expect": { "documentId": "credit-terms", "line": 4 }
+    },
+    {
+      "company": "shared",
+      "question": "When is a credit invoice due?",
+      "expect": { "documentId": "credit-terms", "line": 5 }
+    },
+    {
+      "company": "shared",
+      "question": "What is the parental leave policy?",
+      "expect": "abstain"
+    },
+    {
+      "company": "enterprise",
+      "question": "Can I give a new customer 15% off their first order?",
+      "expect": { "documentId": "discounts", "line": 3 }
+    },
+    {
+      "company": "enterprise",
+      "question": "How many days do customers have to return unopened goods?",
+      "expect": { "documentId": "returns", "line": 3 }
+    },
+    {
+      "company": "enterprise",
+      "question": "What should we do if a carton arrives damaged?",
+      "expect": { "documentId": "returns", "line": 5 }
+    },
+    {
+      "company": "enterprise",
+      "question": "When does a customer qualify for credit terms?",
+      "expect": { "documentId": "credit-terms", "line": 4 }
+    },
+    {
+      "company": "enterprise",
+      "question": "How long is the credit period on an invoice?",
+      "expect": { "documentId": "credit-terms", "line": 5 }
+    },
+    {
+      "company": "enterprise",
+      "question": "Do we run a loyalty points programme?",
+      "expect": "abstain"
+    }
+  ]
+}

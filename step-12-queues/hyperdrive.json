@@ -1,0 +1,15 @@
+{
+    "name":  "learn-mcp-step-12-db",
+    "origin":  {
+                   "scheme":  "postgresql",
+                   "host":  "ep-green-cake-bicpzbzx.c-5.ap-southeast-1.aws.neon.tech",
+                   "port":  5432,
+                   "database":  "neondb",
+                   "user":  "stockroom_connector",
+                   "sslmode":  "require"
+               },
+    "caching":  {
+                    "disabled":  true
+                }
+}
+
